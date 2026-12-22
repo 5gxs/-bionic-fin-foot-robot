@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">
+<rect x="0" y="0" width="1200" height="430" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, Segoe UI, sans-serif">
+<text x="60.0" y="44.0" font-size="24" fill="#111" text-anchor="start" font-weight="bold">行走 CPG 信号流（采用版 2026-12-19）：相位累加 → 每腿相位 → 输出整形 → 三关节映射</text>
+<text x="60.0" y="74.0" font-size="14" fill="#555" text-anchor="start" font-weight="normal">每拍 5 ms（200 Hz）；T = 2 s；不做环形耦合；步态切换 = 换 φ 表 + β</text>
+<rect x="40.0" y="112.0" width="255.0" height="200.0" fill="#f8fafc" fill-opacity="1.0" rx="10" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="54.0" y="142.0" font-size="16" fill="#111" text-anchor="start" font-weight="bold">① 相位累加</text>
+<text x="54.0" y="174.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">θ += ω·dt</text>
+<text x="54.0" y="204.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">ω = 2π/T = π rad/s（T=2 s）</text>
+<text x="54.0" y="234.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">每拍 5 ms → 400 拍/周期</text>
+<text x="54.0" y="264.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">θ ∈ [0, 2π)，溢出减 2π</text>
+<line x1="299.0" y1="212.0" x2="313.0" y2="212.0" stroke="#64748b" stroke-width="2.2"/>
+<polygon points="321.0,212.0 310.0,206.0 310.0,218.0" fill="#64748b"/>
+<rect x="325.0" y="112.0" width="255.0" height="200.0" fill="#f8fafc" fill-opacity="1.0" rx="10" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="339.0" y="142.0" font-size="16" fill="#111" text-anchor="start" font-weight="bold">② 每腿相位</text>
+<text x="339.0" y="174.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">θ_i = θ + φ_i</text>
+<text x="339.0" y="204.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">φ 查表：三角 [0, π, 0, π, 0, π]</text>
+<text x="339.0" y="234.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">步态切换 = 换 φ 表 + β</text>
+<text x="339.0" y="264.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">切片 1 腿：φ = 0，自动退化</text>
+<line x1="584.0" y1="212.0" x2="598.0" y2="212.0" stroke="#64748b" stroke-width="2.2"/>
+<polygon points="606.0,212.0 595.0,206.0 595.0,218.0" fill="#64748b"/>
+<rect x="610.0" y="112.0" width="255.0" height="200.0" fill="#f8fafc" fill-opacity="1.0" rx="10" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="624.0" y="142.0" font-size="16" fill="#111" text-anchor="start" font-weight="bold">③ 输出整形 → s, c, w</text>
+<text x="624.0" y="174.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">u = θ_i / (2π)</text>
+<text x="624.0" y="204.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">u&lt;β：θ' = πu/β</text>
+<text x="624.0" y="234.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">u≥β：θ' = π + π(u−β)/(1−β)</text>
+<text x="624.0" y="264.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">s=sinθ'，c=cosθ'，w=max(0,−s)</text>
+<line x1="869.0" y1="212.0" x2="883.0" y2="212.0" stroke="#64748b" stroke-width="2.2"/>
+<polygon points="891.0,212.0 880.0,206.0 880.0,218.0" fill="#64748b"/>
+<rect x="895.0" y="112.0" width="255.0" height="200.0" fill="#f8fafc" fill-opacity="1.0" rx="10" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="909.0" y="142.0" font-size="16" fill="#111" text-anchor="start" font-weight="bold">④ 关节映射（每腿 3 关节）</text>
+<text x="909.0" y="174.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">th1 = dir·(th1_0+β_c+A_yaw·c)</text>
+<text x="909.0" y="204.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">th2 = −asin(H·w/l2)</text>
+<text x="909.0" y="234.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">th3 = +asin(H·w/l2) = −th2</text>
+<text x="909.0" y="264.0" font-size="13" fill="#334155" text-anchor="start" font-weight="normal">再经 servo.c 的 offset → 脉宽</text>
+<text x="60.0" y="360.0" font-size="14" fill="#334155" text-anchor="start" font-weight="normal">无 Hopf 幅值动力学（无 α、μ、x²+y²），无环形耦合；占空比 β 只在输出端整形，不进 ω。</text>
+<text x="60.0" y="390.0" font-size="14" fill="#334155" text-anchor="start" font-weight="normal">每拍计算量：1 次加法 + 1 次除法 + 1 次分支（β=0.5 时免整形）+ 1 次 sinf/cosf。</text>
+</g>
+</svg>

@@ -1,0 +1,31 @@
+# Keil / MDK build outputs
+Objects/
+Listings/
+DebugConfig/
+RTE/
+*.o
+*.d
+*.crf
+*.dep
+*.axf
+*.hex
+*.bin
+*.map
+*.lst
+*.lnp
+*.sct
+*.htm
+*.lnk
+*.uvguix.*
+*.uvguix
+*.scvd
+*.uvoptx
+build.log
+flash.log
+
+# misc
+~$*
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
